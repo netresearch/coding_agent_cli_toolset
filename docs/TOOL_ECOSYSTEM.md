@@ -520,6 +520,14 @@ CLI_AUDIT_JSON=1 uv run python audit.py | jq '.[] | select(.category == "securit
 - **Install:** `pipx install flake8`
 - **Upgrade:** `pipx upgrade flake8`
 
+### ty
+- **Purpose:** Python type checker and language server
+- **Executable:** `ty`
+- **Upstream:** PyPI (ty)
+- **Use Case:** Static type checking of Python code; alternative to mypy and Pyright
+- **Install:** `make install-ty` (`uv tool install ty`)
+- **Upgrade:** `make upgrade-ty` (`uv tool upgrade ty`)
+
 ### eslint
 - **Purpose:** JavaScript/TypeScript linter
 - **Executable:** `eslint`

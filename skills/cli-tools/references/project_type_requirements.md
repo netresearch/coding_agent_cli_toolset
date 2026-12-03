@@ -13,7 +13,7 @@ checks the first against the script.
 
 | Type | Detected by | Required | Recommended |
 |------|-------------|----------|-------------|
-| python | `pyproject.toml`, `setup.py`, `requirements.txt`, `Pipfile` | `python`, `uv` | `ruff`, `black` |
+| python | `pyproject.toml`, `setup.py`, `requirements.txt`, `Pipfile` | `python`, `uv` | `ruff`, `black`, `ty` |
 | node | `package.json` | `node`, `npm` | `eslint`, `prettier` |
 | rust | `Cargo.toml` | `rust` | |
 | go | `go.mod` | `go` | `golangci-lint` |
@@ -32,7 +32,7 @@ have no catalog entry. Install them there, not globally:
 
 | Type | Tools | Install |
 |------|-------|---------|
-| python | `mypy`, `pytest` | `uv add --dev <tool>` |
+| python | `ty` or `mypy`, `pytest` | `uv add --dev <tool>` |
 | node | `typescript` | `npm install --save-dev typescript` |
 | php | `phpstan`, `phpcs`, `phpunit`, `php-cs-fixer` | `composer require --dev <package>` |
 | ruby | `bundler`, `rubocop` | `gem install bundler`, then the Gemfile |

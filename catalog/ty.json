@@ -1,0 +1,14 @@
+{
+  "name": "ty",
+  "category": "python",
+  "install_method": "uv_tool",
+  "description": "An extremely fast Python type checker and language server, written in Rust",
+  "homepage": "https://github.com/astral-sh/ty",
+  "package_name": "ty",
+  "binary_name": "ty",
+  "source_kind": "pypi",
+  "auto_update": true,
+  "bash_completion": {
+    "command": "ty generate-shell-completion bash"
+  }
+}
