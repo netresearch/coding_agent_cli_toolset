@@ -4,14 +4,14 @@
 # Order matters — the last matching rule wins.
 
 # Default reviewers.
-*                           @netresearch/netresearch @netresearch/typo3
+*                           @lufox-digital/netresearch @lufox-digital/typo3
 
 # CI / release / security automation.
-/.github/                   @netresearch/netresearch
+/.github/                   @lufox-digital/netresearch
 
 # Python package + audit.
-/cli_audit/                 @netresearch/netresearch
-/audit.py                   @netresearch/netresearch
+/cli_audit/                 @lufox-digital/netresearch
+/audit.py                   @lufox-digital/netresearch
 
 # Installer / upgrade shell scripts.
-/scripts/                   @netresearch/netresearch
+/scripts/                   @lufox-digital/netresearch
