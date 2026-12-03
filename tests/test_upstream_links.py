@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class TestExplicitSourceKind:
     def test_poetry_resolves_pypi(self):
-        tool = ToolCatalog().get("poetry").to_tool()
+        entry = ToolCatalog().get("poetry")
+        assert entry is not None
+        tool = entry.to_tool()
         assert tool.source_kind == "pypi"
         assert tool.source_args == ("poetry",)
 

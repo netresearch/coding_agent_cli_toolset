@@ -78,6 +78,8 @@ class TestMultiVersionCycleIsValidated:
 
 class TestBitwardenUpstreamIsNpm:
     def test_bw_version_comes_from_the_npm_package(self):
-        tool = ToolCatalog().get("bw").to_tool()
+        entry = ToolCatalog().get("bw")
+        assert entry is not None
+        tool = entry.to_tool()
         assert tool.source_kind == "npm"
         assert tool.source_args == ("@bitwarden/cli",)

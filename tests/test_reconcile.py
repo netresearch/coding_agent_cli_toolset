@@ -14,7 +14,7 @@ from unittest.mock import MagicMock, mock_open, patch
 
 import pytest
 
-from cli_audit.config import Config, Preferences
+from cli_audit.config import Config, Preferences, ToolConfig
 from cli_audit.environment import Environment
 from cli_audit.reconcile import (
     SYSTEM_TOOL_SAFELIST,
@@ -388,6 +388,7 @@ class TestReconcileTool:
         result = reconcile_tool("nonexistent", config=config, env=env)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "No installations found" in result.error_message
 
     @patch("cli_audit.reconcile.detect_installations")
@@ -439,6 +440,7 @@ class TestReconcileTool:
 
         assert result.success is True
         assert len(result.installations) == 2
+        assert result.preferred is not None
         assert result.preferred.method == "cargo"
         assert result.action_taken in ("none", "path_guidance")
 
@@ -504,6 +506,7 @@ class TestReconcileTool:
         result = reconcile_tool("python", mode="aggressive", config=config, env=env)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "safelist" in result.error_message
 
 
@@ -585,8 +588,8 @@ class TestBulkReconcile:
 
         config = Config(
             tools={
-                "ripgrep": {},
-                "fd": {},
+                "ripgrep": ToolConfig(),
+                "fd": ToolConfig(),
             }
         )
         env = Environment(mode="workstation", confidence=1.0)
@@ -795,6 +798,7 @@ class TestSurvivorValidation:
         result = reconcile_tool("byobu", mode="aggressive", force=True)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "no longer works" in result.error_message
         assert "byobu" in result.error_message
 
@@ -1048,6 +1052,7 @@ class TestUninstallInstallation:
         success, error = _uninstall_installation(inst, False)
 
         assert success is False
+        assert error is not None
         assert "sudo" in error
 
     @patch("os.remove")
@@ -1080,6 +1085,7 @@ class TestUninstallInstallation:
         success, error = _uninstall_installation(inst, False)
 
         assert success is False
+        assert error is not None
         assert "sudo rm /bin/mytool" in error
         assert "sudo system remove" not in error
 
@@ -1115,6 +1121,7 @@ class TestUninstallInstallation:
         success, error = _uninstall_installation(inst, False)
 
         assert success is False
+        assert error is not None
         assert "sudo rm /usr/local/bin/yq" in error
 
 

@@ -38,7 +38,7 @@ dev = [
     "pytest-mock>=3.15.1",
     "pytest-xdist>=3.8.0",
     "flake8>=7.3.0",
-    "mypy>=1.20.1",
+    "ty",
     "bandit>=1.9.4",
     "black>=26.3.1",
     "isort>=8.0.1",
@@ -118,24 +118,13 @@ exclude_lines = [
     "@abstractmethod",
 ]
 
-[tool.mypy]
-python_version = "3.14"
-warn_return_any = true
-warn_unused_configs = true
-disallow_untyped_defs = false
-disallow_incomplete_defs = false
-check_untyped_defs = true
-disallow_untyped_decorators = false
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_no_return = true
-warn_unreachable = true
-strict_equality = true
+[tool.ty.environment]
+python-version = "3.14"
 
-[[tool.mypy.overrides]]
-module = ["yaml.*", "pytest.*", "setuptools.*"]
-ignore_missing_imports = true
+[tool.ty.analysis]
+# smart_column.py imports wcwidth inside try/except and falls back to its own
+# width table; wcwidth is not a dependency of this project.
+allowed-unresolved-imports = ["wcwidth"]
 
 [tool.bandit]
 # This project wraps CLI tools — every `subprocess` call is intentional.

@@ -606,7 +606,7 @@ def sort_by_preference(
         # Sort by version descending using compare_versions
         # compare_versions returns: <0 if v1 < v2, 0 if equal, >0 if v1 > v2
         # We want descending (newer first), so negate the comparison
-        items.sort(key=cmp_to_key(lambda a, b: -compare_versions(a[2], b[2])))  # type: ignore[index]
+        items.sort(key=cmp_to_key(lambda a, b: -compare_versions(a[2], b[2])))
         result.extend(items)
 
     # Extract sorted installations

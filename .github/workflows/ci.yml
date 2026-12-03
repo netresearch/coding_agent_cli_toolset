@@ -51,8 +51,13 @@ jobs:
         black --check --diff cli_audit tests audit.py &&
         isort --check-only --diff cli_audit tests audit.py
       run-type-check: true
-      # mypy blocks. Its configuration is [tool.mypy] in pyproject.toml.
-      type-check-cmd: "mypy cli_audit --ignore-missing-imports"
+      # ty blocks on any diagnostic, over the whole repository. Its configuration
+      # is [tool.ty] in pyproject.toml. --python names the interpreter pip
+      # installed into, so ty resolves pytest, yaml and the other dependencies
+      # on every OS leg instead of guessing from PATH (sys.stdout.write, not
+      # print: on Windows print leaves a \r in the bash substitution).
+      type-check-cmd: >-
+        ty check --python "$(python -c 'import sys; sys.stdout.write(sys.prefix)')"
       run-tests: true
       test-cmd: >-
         pytest tests/ --ignore=tests/integration -v --cov=cli_audit

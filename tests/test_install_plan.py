@@ -61,7 +61,7 @@ class TestInstallStep:
         """Test that InstallStep is immutable."""
         step = InstallStep(description="Test", command=("test",))
         with pytest.raises(AttributeError):
-            step.description = "Changed"  # Should fail (frozen)
+            step.description = "Changed"  # ty: ignore[invalid-assignment] -- frozen dataclass under test
 
 
 class TestInstallPlan:

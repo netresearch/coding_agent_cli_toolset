@@ -83,5 +83,5 @@ Out of scope: an attacker who already controls the user's account, the user's co
 ## Verification
 
 - Tests: `uv run pytest` runs the unit and integration tests, including tests of the installer scripts (see [CONTRIBUTING.md](../CONTRIBUTING.md#tests)).
-- Static analysis: flake8, mypy and bandit on every pull request, with each skipped bandit rule justified in `[tool.bandit]` in `pyproject.toml`; CodeQL default setup for Python and GitHub Actions.
+- Static analysis: flake8, ty and bandit on every pull request, with each skipped bandit rule justified in `[tool.bandit]` in `pyproject.toml`; CodeQL default setup for Python and GitHub Actions.
 - Review: `.github/CODEOWNERS` assigns reviewers for the code, scripts and workflows.

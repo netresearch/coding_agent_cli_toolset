@@ -669,8 +669,8 @@ jobs:
       - name: Lint with flake8
         run: flake8 cli_audit tests
 
-      - name: Type check with mypy
-        run: mypy cli_audit
+      - name: Type check with ty
+        run: ty check
 
       - name: Test with pytest
         run: |
@@ -693,7 +693,7 @@ isort cli_audit tests
 flake8 cli_audit tests
 
 # Type check
-mypy cli_audit
+ty check
 
 # Run tests with coverage
 pytest --cov=cli_audit --cov-fail-under=80
@@ -720,7 +720,7 @@ black --check cli_audit tests || { echo "❌ black formatting failed"; exit 1; }
 flake8 cli_audit tests || { echo "❌ flake8 linting failed"; exit 1; }
 
 # Type check
-mypy cli_audit || { echo "❌ mypy type checking failed"; exit 1; }
+ty check || { echo "❌ ty type checking failed"; exit 1; }
 
 # Tests
 pytest --cov=cli_audit --cov-fail-under=80 || { echo "❌ tests failed"; exit 1; }

@@ -80,13 +80,13 @@ def _fallback_wcwidth(char: str) -> int:
 
 try:
     # Use wcwidth if available
-    from wcwidth import wcswidth as _lib_wcswidth, wcwidth as _lib_wcwidth  # type: ignore[import-not-found]
+    from wcwidth import wcswidth as _lib_wcswidth, wcwidth as _lib_wcwidth
 
     def wcswidth(s: str) -> int:
-        return _lib_wcswidth(s)  # type: ignore[no-any-return]
+        return _lib_wcswidth(s)
 
     def wcwidth(c: str) -> int:
-        return _lib_wcwidth(c)  # type: ignore[no-any-return]
+        return _lib_wcwidth(c)
 
     _USING_LIB_WCWIDTH = True
 except Exception:
@@ -192,10 +192,12 @@ def format_rows(rows, widths, pad, right_cols, num_right, header):
 
 def main():
     # Avoid "Exception ignored in ... BrokenPipeError" when downstream closes the pipe
-    try:
-        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
-    except Exception:
-        pass
+    # (SIGPIPE does not exist on Windows)
+    if sys.platform != "win32":
+        try:
+            signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+        except Exception:
+            pass
     args = parse_args()
     sep = decode_separator(args.separator)
     right_cols = set()

@@ -192,7 +192,7 @@ def calculate_backoff_delay(attempt: int, base_delay: float = 1.0, max_delay: fl
 
     # Add jitter (±20%)
     jitter = delay * 0.2 * (random.random() * 2 - 1)
-    return max(0.1, delay + jitter)  # type: ignore[no-any-return]
+    return max(0.1, delay + jitter)
 
 
 def execute_step(

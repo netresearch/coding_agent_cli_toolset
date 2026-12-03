@@ -747,7 +747,7 @@ def my_installer(config: Config, env: Environment) -> InstallResult:
 
 Enable type checking:
 ```bash
-mypy your_script.py
+ty check your_script.py
 ```
 
 ---

@@ -124,7 +124,7 @@ pytest --cov=cli_audit --cov-report=term
 # Quality checks
 black cli_audit tests
 flake8 cli_audit tests
-mypy cli_audit
+ty check
 ```
 
 → See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed setup
@@ -413,7 +413,7 @@ pip install -r requirements-dev.txt
 - pytest, pytest-cov, pytest-mock, pytest-xdist
 
 **Linting & Type Checking:**
-- flake8, mypy, bandit
+- flake8, ty, bandit
 
 **Code Quality:**
 - black, isort
@@ -440,7 +440,7 @@ isort cli_audit tests
 flake8 cli_audit tests
 
 # Type check
-mypy cli_audit
+ty check
 
 # Security scan
 bandit -r cli_audit
@@ -457,7 +457,7 @@ pytest -n auto
 
 | File | Purpose |
 |------|---------|
-| [pyproject.toml](pyproject.toml) | Package metadata, black, isort, pytest, mypy config |
+| [pyproject.toml](pyproject.toml) | Package metadata, black, isort, pytest, ty config |
 | [.flake8](.flake8) | Linting rules (max line 127, ignores) |
 | [pytest.ini](pytest.ini) | Test discovery and coverage config |
 
@@ -475,7 +475,7 @@ pytest -n auto
 
 1. **Lint & Type Check**
    - flake8 (syntax, style)
-   - mypy (type checking)
+   - ty (type checking)
 
 2. **Test Matrix**
    - OS: Ubuntu, macOS, Windows

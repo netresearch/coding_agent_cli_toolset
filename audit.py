@@ -23,6 +23,7 @@ import re
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Any
 
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -121,7 +122,7 @@ def normalize_version(version: str) -> str:
     return ".".join(normalized_parts)
 
 
-def compute_status(installed: str, latest: str) -> str:
+def compute_status(installed: str | None, latest: str | None) -> str:
     """Determine audit status from installed vs latest using DIRECTIONAL version
     comparison.
 
@@ -185,7 +186,7 @@ def audit_multi_version_tool(
     tool_name: str,
     catalog_data: dict,
     mv_config: dict,
-) -> list[dict[str, str]]:
+) -> list[dict[str, Any]]:
     """Audit a multi-version runtime tool.
 
     For tools like PHP, Python, Node.js that support multiple concurrent versions,
@@ -409,7 +410,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             regular_tools.append(tool)
 
         # Collect regular tools in parallel
-        results = []
+        results: list[dict[str, Any]] = []
         if regular_tools:
             with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(regular_tools))) as executor:
                 future_to_tool = {executor.submit(audit_tool, tool, None): tool for tool in regular_tools}
@@ -472,7 +473,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             enriched["state_icon"] = status_icon(status, installed)
 
             # Add is_up_to_date boolean field
-            enriched["is_up_to_date"] = status == "UP-TO-DATE"  # type: ignore[assignment]
+            enriched["is_up_to_date"] = status == "UP-TO-DATE"
 
             # Add path and classification fields (for backward compatibility with old snapshots)
             if "installed_path_selected" not in enriched:
@@ -1298,7 +1299,7 @@ def cmd_versions(args: argparse.Namespace) -> int:
         max_versions = mv_config.get("max_versions", 4)
         display_name = data.get("description", tool_name.upper())
 
-        runtime_info = {
+        runtime_info: dict[str, Any] = {
             "name": tool_name,
             "display_name": display_name,
             "product": product,
@@ -1467,7 +1468,10 @@ def cmd_reconcile(args: argparse.Namespace) -> int:
 
     def _candidates(tool):
         try:
-            return list(catalog.get(tool).to_tool().candidates)
+            entry = catalog.get(tool)
+            if entry is None:
+                return None
+            return list(entry.to_tool().candidates)
         except Exception:
             return None
 

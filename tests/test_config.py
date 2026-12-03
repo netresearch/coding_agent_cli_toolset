@@ -71,7 +71,7 @@ class TestToolConfig:
         """Test that ToolConfig is immutable."""
         config = ToolConfig(version="1.0.0")
         with pytest.raises(AttributeError):
-            config.version = "2.0.0"  # Should fail (frozen)
+            config.version = "2.0.0"  # ty: ignore[invalid-assignment] -- frozen dataclass under test
 
 
 class TestPreferences:
@@ -230,7 +230,7 @@ class TestConfig:
         """Test that Config is immutable."""
         config = Config()
         with pytest.raises(AttributeError):
-            config.version = 2  # Should fail (frozen)
+            config.version = 2  # ty: ignore[invalid-assignment] -- frozen dataclass under test
 
 
 class TestConfigMerging:
