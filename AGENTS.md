@@ -49,7 +49,7 @@ uv run python audit.py --help    # Verify CLI works
 
 Install the git hooks once per checkout: `uv run pre-commit install`.
 New features and bug fixes go on a feature branch (`fix/…`, `feat/…`, `chore/…`) → PR against `main` → signed commits (`git commit -S --signoff`).
-See the organisation [`SECURITY.md`](https://github.com/netresearch/.github/blob/main/SECURITY.md) for vulnerability reporting and [`CHANGELOG.md`](./CHANGELOG.md) for release history.
+See the organisation [`SECURITY.md`](https://github.com/lufox-digital/.github/blob/main/SECURITY.md) for vulnerability reporting and [`CHANGELOG.md`](./CHANGELOG.md) for release history.
 
 ## Testing
 

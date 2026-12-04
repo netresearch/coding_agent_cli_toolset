@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # AI CLI Preparation - Documentation Index
 
@@ -247,7 +247,7 @@ Start with [QUICK_REFERENCE.md](QUICK_REFERENCE.md) → [CLI_REFERENCE.md](CLI_R
 ## External Resources
 
 - **Main README:** [../README.md](../README.md) - User-focused documentation
-- **Repository:** [github.com/netresearch/coding_agent_cli_toolset](https://github.com/netresearch/coding_agent_cli_toolset)
+- **Repository:** [github.com/lufox-digital/coding_agent_cli_toolset](https://github.com/lufox-digital/coding_agent_cli_toolset)
 - **Claude Code:** [@anthropic-ai/claude-code](https://www.npmjs.com/package/@anthropic-ai/claude-code)
 
 ## Documentation Philosophy

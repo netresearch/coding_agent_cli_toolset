@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Tests for install_direct() in scripts/install_claude.sh: the direct-download
 fallback must leave a working ~/.local/bin/claude untouched when the download
 or the downloaded binary fails."""

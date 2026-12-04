@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Dedicated installer for the Google Antigravity CLI (agy)
 # Uses the official installer; updates go through the CLI's own updater
 set -euo pipefail

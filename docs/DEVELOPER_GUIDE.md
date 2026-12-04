@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # Developer Guide
 
@@ -20,7 +20,7 @@ This guide helps you contribute effectively to the project, whether adding new t
 
 ```bash
 # Clone repository
-git clone git@github.com:netresearch/coding_agent_cli_toolset.git
+git clone git@github.com:lufox-digital/coding_agent_cli_toolset.git
 cd coding_agent_cli_toolset
 
 # Check your environment

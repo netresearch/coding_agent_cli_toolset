@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # reset_pins.sh - Remove version pins from ~/.config/cli-audit/pins.json
 #
 # Default: wipe every pin.

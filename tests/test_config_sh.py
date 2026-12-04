@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """scripts/lib/config.sh — the bash bridge to the Python configuration.
 
 ``guide.sh`` asks ``config_get_auto_update`` about keys such as

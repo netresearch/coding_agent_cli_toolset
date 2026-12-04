@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Tests for the npm handler of remove_installation: the package name comes
 from the binary's symlink into node_modules (or from a pnpm shim), not from the
 tool name, and the removal acts on the prefix the binary lives in."""

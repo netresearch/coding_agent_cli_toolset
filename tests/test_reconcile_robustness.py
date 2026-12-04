@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Reconcile and installer robustness, ported from the cli-tools-skill fork.
 
 * ``remove_installation`` passed the *tool* name to ``cargo uninstall``. Cargo

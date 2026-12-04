@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Where installers keep downloaded files before installing or running them.
 
 Each run downloads into a directory that ``mktemp -d`` creates for it under

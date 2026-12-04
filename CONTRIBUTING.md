@@ -1,6 +1,6 @@
 # Contributing to AI CLI Preparation
 
-This repository, [netresearch/coding_agent_cli_toolset](https://github.com/netresearch/coding_agent_cli_toolset), holds the `cli_audit` Python package, the `audit.py` entry point, the Bash installers under `scripts/`, the tool catalog under `catalog/` and the `cli-tools` skill under `skills/`. This document describes how to set up a development environment, which checks a change has to pass, and where the project's governance and security policies are.
+This repository, [lufox-digital/coding_agent_cli_toolset](https://github.com/lufox-digital/coding_agent_cli_toolset), holds the `cli_audit` Python package, the `audit.py` entry point, the Bash installers under `scripts/`, the tool catalog under `catalog/` and the `cli-tools` skill under `skills/`. This document describes how to set up a development environment, which checks a change has to pass, and where the project's governance and security policies are.
 
 ## Development Setup
 
@@ -15,7 +15,7 @@ This repository, [netresearch/coding_agent_cli_toolset](https://github.com/netre
 ### Setting Up Your Environment
 
 ```bash
-git clone https://github.com/netresearch/coding_agent_cli_toolset.git
+git clone https://github.com/lufox-digital/coding_agent_cli_toolset.git
 cd coding_agent_cli_toolset
 uv sync --extra dev            # creates .venv from uv.lock, including the dev extra
 uv run pre-commit install      # optional: run the hooks in .pre-commit-config.yaml on commit
@@ -96,14 +96,14 @@ uv run ty check
 
 ## Governance and policies
 
-This repository follows the Netresearch organisation policies:
+This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): how decisions are made and disputes are settled, and the roles of organisation owners, repository admins, maintainers and contributors.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): the accounts that hold admin, maintain and write access to this repository and to the organisation.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): the maintenance work planned for the coming year and the work that is excluded.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which dependency and static-analysis findings block a change, the time limits for fixing the others, and how exceptions are recorded.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release secrets are stored, who can access them, and when they are rotated.
-- [Security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md): how to report a vulnerability privately.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): how decisions are made and disputes are settled, and the roles of organisation owners, repository admins, maintainers and contributors.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): the accounts that hold admin, maintain and write access to this repository and to the organisation.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): the maintenance work planned for the coming year and the work that is excluded.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which dependency and static-analysis findings block a change, the time limits for fixing the others, and how exceptions are recorded.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release secrets are stored, who can access them, and when they are rotated.
+- [Security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md): how to report a vulnerability privately.
 
 `.github/CODEOWNERS` names the teams that review changes to this repository.
 
@@ -150,7 +150,7 @@ The security design of the tool itself is described in [docs/SECURITY-ASSURANCE.
       """
   ```
 
-- New source files start with an SPDX header: `SPDX-License-Identifier: MIT` (`CC-BY-SA-4.0` under `skills/` and `docs/`, and for README.md) and `SPDX-FileCopyrightText: Netresearch DTT GmbH`.
+- New source files start with an SPDX header: `SPDX-License-Identifier: MIT` (`CC-BY-SA-4.0` under `skills/` and `docs/`, and for README.md) and `SPDX-FileCopyrightText: Lufox Digital GmbH`.
 
 ## Project Structure
 
@@ -191,7 +191,7 @@ We use [Semantic Versioning](https://semver.org/):
 ## Getting Help
 
 - Open an issue for bug reports or feature requests.
-- Report security vulnerabilities privately, as described in the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md).
+- Report security vulnerabilities privately, as described in the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md).
 
 ## Code of Conduct
 

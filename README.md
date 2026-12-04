@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # AI CLI Preparation
 
-[![CI](https://github.com/netresearch/coding_agent_cli_toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/coding_agent_cli_toolset/actions/workflows/ci.yml)
+[![CI](https://github.com/lufox-digital/coding_agent_cli_toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/coding_agent_cli_toolset/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/netresearch/coding_agent_cli_toolset/branch/main/graph/badge.svg)](https://codecov.io/gh/netresearch/coding_agent_cli_toolset)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE-MIT)
 
@@ -29,7 +29,7 @@ update catalog tools, and audit a project's environment through the scripts in
 this repository — the plugin carries no copy of them.
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install cli-tools@netresearch-claude-code-marketplace
 ```
 

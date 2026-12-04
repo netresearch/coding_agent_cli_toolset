@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Tests for upstream-source fixes:
 
 - poetry (and any tool) can declare an explicit ``source_kind`` in the catalog
