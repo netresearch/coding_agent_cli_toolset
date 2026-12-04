@@ -25,7 +25,7 @@ jobs:
   # merges; flip to @main afterwards.
   app-ci:
     name: App CI
-    uses: netresearch/.github/.github/workflows/python-app-ci.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-app-ci.yml@main
     permissions:
       actions: read
       contents: read
@@ -76,7 +76,7 @@ jobs:
   # the editable install and Python 3.14 (pyproject requires-python >=3.14).
   shell-tests:
     name: Shell Tests
-    uses: netresearch/.github/.github/workflows/python-ci.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
     permissions:
       contents: read
     with:
@@ -91,7 +91,7 @@ jobs:
 
   docs:
     name: Documentation Check
-    uses: netresearch/.github/.github/workflows/python-ci.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
     permissions:
       contents: read
     with:
@@ -107,7 +107,7 @@ jobs:
   integration-e2e:
     name: End-to-End Integration
     needs: [app-ci]
-    uses: netresearch/.github/.github/workflows/python-ci.yml@main
+    uses: lufox-digital/.github/.github/workflows/python-ci.yml@main
     permissions:
       contents: read
     with:
