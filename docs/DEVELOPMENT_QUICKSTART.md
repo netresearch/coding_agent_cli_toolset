@@ -86,13 +86,13 @@ isort cli_audit tests
 flake8 cli_audit tests
 
 # Type check
-mypy cli_audit
+ty check
 
 # Security scan
 bandit -r cli_audit
 
 # All quality checks
-black cli_audit tests && isort cli_audit tests && flake8 cli_audit tests && mypy cli_audit && pytest --cov=cli_audit
+black cli_audit tests && isort cli_audit tests && flake8 cli_audit tests && ty check && pytest --cov=cli_audit
 ```
 
 ---
@@ -296,7 +296,7 @@ After quickstart:
 ☐ black cli_audit tests
 ☐ isort cli_audit tests
 ☐ flake8 cli_audit tests
-☐ mypy cli_audit
+☐ ty check
 ☐ pytest --cov=cli_audit
 ☐ Git commit message follows format: "type: description"
 ```

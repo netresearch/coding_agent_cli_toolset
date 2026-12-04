@@ -94,7 +94,7 @@ class TestStepResult:
             duration_seconds=1.0,
         )
         with pytest.raises(AttributeError):
-            result.success = False  # Should fail (frozen)
+            result.success = False  # ty: ignore[invalid-assignment] -- frozen dataclass under test
 
 
 class TestInstallResult:
@@ -292,6 +292,7 @@ class TestExecuteStep:
         result = execute_step(step, timeout=5)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "timed out" in result.error_message.lower()
 
     @patch("subprocess.run")
@@ -303,6 +304,7 @@ class TestExecuteStep:
         result = execute_step(step)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "not found" in result.error_message.lower()
 
 

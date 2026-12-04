@@ -131,7 +131,7 @@ def http_get(url: str, timeout: int = 3, headers: dict[str, str] | None = None) 
 
         req = urllib.request.Request(url, headers=default_headers)
         with urllib.request.urlopen(req, timeout=timeout) as response:
-            return response.read()  # type: ignore[no-any-return]
+            return response.read()
     except Exception as e:
         raise NetworkError(f"Failed to fetch {url}: {e}") from e
 

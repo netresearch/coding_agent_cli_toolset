@@ -92,7 +92,7 @@ direnv allow
 ```bash
 # From project root
 make lint                    # flake8 (PEP 8, line length 127)
-make lint-types              # mypy (optional, when configured)
+make lint-types              # ty type check (uv run ty check)
 ```
 
 **Testing:**

@@ -450,6 +450,7 @@ class TestUpgradeTool:
         result = upgrade_tool("nonexistent", "latest", config, env)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "not currently installed" in result.error_message
 
     @patch("cli_audit.upgrade.get_available_version")
@@ -474,6 +475,7 @@ class TestUpgradeTool:
         assert result.success is True
         assert result.previous_version == "14.1.1"
         assert result.new_version == "14.1.1"
+        assert result.error_message is not None
         assert "Already at target version" in result.error_message
 
     @patch("cli_audit.upgrade.get_available_version")
@@ -496,6 +498,7 @@ class TestUpgradeTool:
         result = upgrade_tool("ripgrep", "14.0.0", config, env)
 
         assert result.success is False
+        assert result.error_message is not None
         assert "Downgrade not supported" in result.error_message
 
     @patch("cli_audit.upgrade.select_package_manager")
@@ -516,6 +519,7 @@ class TestUpgradeTool:
 
         assert result.success is False
         assert result.breaking_change is True
+        assert result.error_message is not None
         assert "blocked by policy" in result.error_message
 
     @patch("cli_audit.upgrade.install_tool")

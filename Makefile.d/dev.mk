@@ -38,9 +38,9 @@ lint-code: ## Run flake8 code linting
 	@echo "→ Running flake8..."
 	@$(PYTHON) -m flake8 cli_audit tests || echo "flake8 checks failed"
 
-lint-types: ## Run mypy type checking
-	@echo "→ Running mypy..."
-	@$(PYTHON) -m mypy cli_audit || echo "mypy checks failed"
+lint-types: ## Run ty type checking (fails on any finding)
+	@echo "→ Running ty..."
+	@$(PYTHON) -m ty check
 
 lint-security: ## Run bandit security checks
 	@echo "→ Running bandit..."

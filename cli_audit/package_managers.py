@@ -278,9 +278,7 @@ def get_available_package_managers(
     managers_to_check = PACKAGE_MANAGERS
     if languages:
         lang_set = set(languages)
-        managers_to_check = tuple(  # type: ignore[assignment]
-            pm for pm in PACKAGE_MANAGERS if not pm.languages or lang_set.intersection(pm.languages)
-        )
+        managers_to_check = tuple(pm for pm in PACKAGE_MANAGERS if not pm.languages or lang_set.intersection(pm.languages))
 
     # Check availability in parallel
     available = []

@@ -176,7 +176,9 @@ def _run_package_manager(
     for name, body in stubs.items():
         (fake / name).write_text(f"#!/bin/bash\n{body}\n")
         (fake / name).chmod(0o755)
-    (fake / "jq").symlink_to(shutil.which("jq"))
+    jq = shutil.which("jq")
+    assert jq is not None  # the test skips above when jq is missing
+    (fake / "jq").symlink_to(jq)
     marker = tmp_path / "markers" / "bwrap.held-back"
     env = {**os.environ, "PATH": f"{fake}:/usr/bin:/bin", "CLI_AUDIT_MARKER_DIR": str(tmp_path / "markers"), "LANG": lang}
     env.pop("LC_ALL", None)

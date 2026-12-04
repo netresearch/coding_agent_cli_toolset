@@ -42,7 +42,7 @@ Minimal pre-commit checks (also enforced by `.pre-commit-config.yaml`):
 ```bash
 uv run python -m pytest          # All tests (required)
 uv run python -m flake8 cli_audit tests  # flake8 (required)
-uv run python -m mypy cli_audit  # mypy (required)
+uv run ty check                  # ty type check (required)
 ./scripts/test_smoke.sh          # Smoke tests (required)
 uv run python audit.py --help    # Verify CLI works
 ```

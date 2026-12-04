@@ -37,6 +37,15 @@ repos:
       - id: black
         files: ^(cli_audit/|tests/|audit\.py$)
 
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty
+        entry: uv run ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+
   - repo: https://github.com/koalaman/shellcheck-precommit
     rev: v0.11.0
     hooks:

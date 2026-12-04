@@ -12,6 +12,7 @@ audit detection must too.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import shutil
@@ -194,8 +195,8 @@ def test_reconcile_keeps_tool_manager_installation(tmp_path, monkeypatch, tool_e
 
     assert [(i.path, i.method, i.active) for i in installs] == [(str(real), manager, True)]
     # PATH advice names the dir on PATH, not the manager's internal bin dir
-    inactive = installs[0].__class__(**{**installs[0].__dict__, "active": False})
-    other = installs[0].__class__(**{**installs[0].__dict__, "path": "/usr/bin/fakeuvtool"})
+    inactive = dataclasses.replace(installs[0], active=False)
+    other = dataclasses.replace(installs[0], path="/usr/bin/fakeuvtool")
     assert f"Ensure {local_bin} appears first" in _check_path_ordering(inactive, other, False)[0]
 
 
@@ -233,6 +234,7 @@ def test_global_pipx_removal_is_manual_for_a_normal_user(tmp_path, monkeypatch):
         ok, message = _uninstall_installation(inst, False)
     assert not ok
     assert not run.called
+    assert message is not None
     assert "sudo pipx uninstall --global httpie" in message
     assert _is_manual_removal_error(message)
 

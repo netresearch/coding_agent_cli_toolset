@@ -51,7 +51,7 @@ def box(tmp_path: Path):
     return env, stubs, scratch, log
 
 
-def _recorded(log: Path) -> list[tuple[str, str]]:
+def _recorded(log: Path) -> list[tuple[str, ...]]:
     return [tuple(line.split()) for line in log.read_text().splitlines()] if log.exists() else []
 
 

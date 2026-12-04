@@ -46,7 +46,7 @@ class TestEnvironment:
         """Test that Environment is immutable (frozen dataclass)."""
         env = Environment(mode="workstation", confidence=0.75)
         with pytest.raises(AttributeError):
-            env.mode = "server"  # Should fail (frozen)
+            env.mode = "server"  # ty: ignore[invalid-assignment] -- frozen dataclass under test
 
 
 class TestDetectEnvironmentCI:

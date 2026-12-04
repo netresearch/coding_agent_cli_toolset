@@ -311,8 +311,8 @@ detect_all_installations "test_dedup" "test_dedup"
 
         # Also verify /usr/bin/pnpm on this system is actually detected as corepack
         # (integration test - only runs if pnpm is available via corepack)
-        if shutil.which("pnpm"):
-            pnpm_path = shutil.which("pnpm")
+        pnpm_path = shutil.which("pnpm")
+        if pnpm_path:
             resolved = os.path.realpath(pnpm_path)
             if "corepack" in resolved:
                 output = self._source_and_run(f"""
@@ -1016,6 +1016,7 @@ class TestVersionLineRespectsFlag:
 
         path = self._fake_yq(tmp_path)
         line = get_version_line(path, "fakeyq")
+        assert line is not None
         # The bug: -v emits a DEBUG line whose timestamp (…44.047…) is misparsed
         # as the version. Pin the exact misparse so this fails loudly if the
         # generic probe ever stops exercising the -v-first behavior the fix guards.
@@ -1027,6 +1028,7 @@ class TestVersionLineRespectsFlag:
 
         path = self._fake_yq(tmp_path)
         line = get_version_line(path, "fakeyq", version_flag="--version")
+        assert line is not None
         assert extract_version_number(line) == "4.53.3"
 
 

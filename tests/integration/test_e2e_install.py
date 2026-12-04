@@ -376,6 +376,4 @@ def mock_environment():
     return Environment(
         mode="workstation",
         confidence=1.0,
-        package_managers=["pipx", "cargo", "npm"],
-        os_info={"name": "linux", "version": "6.6"},
     )
