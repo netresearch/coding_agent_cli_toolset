@@ -533,6 +533,13 @@
       "tool_url": "https://pypi.org/project/trustmux/",
       "upstream_method": "pypi"
     },
+    "ty": {
+      "latest_tag": "1.1.0",
+      "latest_url": "https://pypi.org/project/ty/",
+      "latest_version": "1.1.0",
+      "tool_url": "https://pypi.org/project/ty/",
+      "upstream_method": "pypi"
+    },
     "uv": {
       "latest_tag": "0.9.18",
       "latest_url": "https://github.com/astral-sh/uv/releases/tag/0.9.18",

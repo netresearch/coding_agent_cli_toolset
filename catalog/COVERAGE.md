@@ -2,7 +2,7 @@
 
 This file documents which tools have catalog entries and how each one is installed.
 
-## Catalog entries (108)
+## Catalog entries (109)
 
 Counted from `catalog/*.json` on 2026-11-28. Every tool the audit tracks has a catalog entry; its `install_method` selects the installer (`scripts/installers/<method>.sh`). `dedicated_script` runs the script named in the entry's `script` field. `auto` goes through the reconciliation system (`reconcile_tool` in `scripts/lib/reconcile.sh`).
 
@@ -11,7 +11,7 @@ Counted from `catalog/*.json` on 2026-11-28. Every tool the audit tracks has a c
 | `github_release_binary` | 38 | ast-grep, curlie, dasel, direnv, dive, fx, fzf, gh, gh-aw, gh-aw-firewall, git-absorb, git-branchless, git-lfs, gitleaks, glab, golangci-lint, google-workspace-cli, gosec, herdr, jq, just, kubectl, mlr, ninja, opengrep, qsv, rga, sd, shellcheck, shfmt, symfony, tfsec, trivy, vhs, watchexec, xsv, yq, zellij |
 | `dedicated_script` | 19 | agy, blesh, byobu, claude, composer, docker, gem, go, node, parallel, pip, python, ruby, rust, tmux, tree, uv, wslu, yarn |
 | `auto` | 13 | actionlint, bat, delta, difftastic, dust, fd, gup, hyperfine, jj, pnpm, ripgrep, scc, tokei |
-| `uv_tool` | 12 | ansible-core, bandit, black, flake8, gam, git-filter-repo, httpie, isort, pre-commit, ruff, semgrep, trustmux |
+| `uv_tool` | 13 | ansible-core, bandit, black, flake8, gam, git-filter-repo, httpie, isort, pre-commit, ruff, semgrep, trustmux, ty |
 | `package_manager` | 10 | bwrap, ctags, entr, git, php, pipx, poetry, prename, rename.ul, sponge |
 | `npm_global` | 7 | bw, codex, eslint, gemini, jules, pi, prettier |
 | `github_clone` | 2 | rbenv, ruby-build |
@@ -29,15 +29,15 @@ commit for a bash-completion generator: each generator was executed and its
 output validated against `complete -…` / `compgen ` / `COMPREPLY`, then
 checked to confirm it registers the entry's own `binary_name`. codex, pip and
 pipx were not installed then; see the end of this section. agy, herdr, jules,
-pi and vault were checked when they were added. Five entries are not audited:
+pi, ty and vault were checked when they were added. Five entries are not audited:
 blesh, bw, bwrap, byobu, trustmux.
 
-**42 entries declare `bash_completion`** — 41 `command`, 1 `source_path` (rbenv).
+**43 entries declare `bash_completion`** — 42 `command`, 1 `source_path` (rbenv).
 
 Declared (`command`): ast-grep, bat, black, codex, composer, dasel, delta, dive,
 docker, fd, fx, gh, git-absorb, git-lfs, gitleaks, glab, golangci-lint, gup, herdr, jj,
 jules, just, kubectl, mlr, node, npm, parallel, pip, pipx, pnpm, poetry, ripgrep, ruff,
-scc, symfony, trivy, uv, vhs, watchexec, yq, zellij
+scc, symfony, trivy, ty, uv, vhs, watchexec, yq, zellij
 
 Declared (`source_path`): rbenv (`completions/rbenv.bash`, under its `clone_path`)
 

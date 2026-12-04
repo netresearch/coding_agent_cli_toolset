@@ -66,7 +66,7 @@ required_tools() {
 
 recommended_tools() {
     case "$1" in
-        python) echo "ruff black" ;;
+        python) echo "ruff black ty" ;;
         node) echo "eslint prettier" ;;
         go) echo "golangci-lint" ;;
         docker) echo "dive trivy" ;;

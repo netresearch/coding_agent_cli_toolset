@@ -417,3 +417,20 @@ class TestTrustmuxCatalog:
         assert data["source_kind"] == "pypi"
         assert data["requires"] == ["tmux"]
         assert data["version_command"].startswith("trustmuxd --version")
+
+
+class TestTyCatalog:
+    """Tests for the ty (Astral type checker) catalog entry."""
+
+    def test_ty_catalog_uses_uv_tool_with_completion(self):
+        catalog_path = PROJECT_ROOT / "catalog" / "ty.json"
+
+        with open(catalog_path) as f:
+            data = json.load(f)
+
+        assert data["name"] == "ty"
+        assert data["install_method"] == "uv_tool"
+        assert data["package_name"] == "ty"
+        assert data["binary_name"] == "ty"
+        assert data["source_kind"] == "pypi"
+        assert data["bash_completion"]["command"] == "ty generate-shell-completion bash"
