@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """cli_audit.collectors.collect_endoflife — the cycles it hands on.
 
 A cycle becomes part of tool keys (``python@3.13``), binary names and

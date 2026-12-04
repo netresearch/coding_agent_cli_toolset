@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Behaviour of scripts/install_python.sh against a fake ``uv``.
 
 The fake ``uv`` knows a set of downloadable versions (``FAKE_UV_AVAILABLE``)

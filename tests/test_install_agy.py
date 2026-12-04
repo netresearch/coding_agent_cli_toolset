@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Tests for the agy (Google Antigravity CLI) catalog entry and scripts/install_agy.sh."""
 
 from __future__ import annotations

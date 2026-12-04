@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """The package version stated in code matches the one the release builds.
 
 The release workflow builds the distribution with ``python -m build``, which

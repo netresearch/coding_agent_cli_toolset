@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """scripts/lib/policy.sh — is_sudo_allowed reads allow_sudo from the user config.
 
 An explicit ``"allow_sudo": false`` has to refuse sudo, with and without jq.
