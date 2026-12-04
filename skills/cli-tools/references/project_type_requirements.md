@@ -32,7 +32,7 @@ have no catalog entry. Install them there, not globally:
 
 | Type | Tools | Install |
 |------|-------|---------|
-| python | `ty` or `mypy`, `pytest` | `uv add --dev <tool>` |
+| python | `mypy`, `pytest` | `uv add --dev <tool>` |
 | node | `typescript` | `npm install --save-dev typescript` |
 | php | `phpstan`, `phpcs`, `phpunit`, `php-cs-fixer` | `composer require --dev <package>` |
 | ruby | `bundler`, `rubocop` | `gem install bundler`, then the Gemfile |
