@@ -15,7 +15,7 @@
 
 ## Editing these instructions
 
-`AGENTS.md` is canonical; `CLAUDE.md` is a symlink to it (root and scoped dirs alike). Edit the resolved `AGENTS.md` target — editing `CLAUDE.md` fails the Edit-tool symlink guard.
+`AGENTS.md` is the only agent instruction file, at the root and in scoped directories. There is no `CLAUDE.md`.
 
 ## Setup
 
