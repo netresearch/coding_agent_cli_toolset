@@ -7,6 +7,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [2.0.0-alpha.7] - 2026-11-20
+
 ### Added
 - `ty` catalog entry (`catalog/ty.json`): Astral's Python type checker and language server, installed with `uv tool`, with bash completion from `ty generate-shell-completion bash`. `scripts/detect_project_type.sh` and the cli-tools skill now recommend it for Python projects.
 - `agy` catalog entry (`catalog/agy.json` + `scripts/install_agy.sh`): the Google Antigravity CLI, installed with the official installer from antigravity.google. When `~/.local/bin` is already on `PATH`, the installer passes `--skip-path` so `~/.bashrc` and `~/.profile` get no extra PATH line (if Google changes the line it patches, it warns and runs the unpatched installer, which adds that line); updates run `agy update`.
